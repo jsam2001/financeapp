@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- 🔹 Acción global -->
+    <action
+        android:id="@+id/action_global_transactionFormFragment"
+        app:destination="@id/transactionFormFragment" />
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.financeapp.ui.auth.LoginFragment"
+        android:label="Login">
+        <action
+            android:id="@+id/action_login_to_dashboard"
+            app:destination="@id/dashboardFragment" />
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.financeapp.ui.auth.RegisterFragment"
+        android:label="Register">
+        <action
+            android:id="@+id/action_register_to_login"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.financeapp.ui.main.DashboardFragment"
+        android:label="Dashboard" />
+
+    <fragment
+        android:id="@+id/transactionListFragment"
+        android:name="com.example.financeapp.ui.main.TransactionListFragment"
+        android:label="Listado">
+        <action
+            android:id="@+id/action_list_to_detail"
+            app:destination="@id/transactionDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/transactionDetailFragment"
+        android:name="com.example.financeapp.ui.main.TransactionDetailFragment"
+        android:label="Detalle">
+        <argument
+            android:name="txId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/transactionFormFragment"
+        android:name="com.example.financeapp.ui.main.TransactionFormFragment"
+        android:label="Formulario">
+        <argument
+            android:name="txId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.financeapp.ui.main.SettingsFragment"
+        android:label="Ajustes">
+        <action
+            android:id="@+id/action_settings_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/creditsFragment"
+        android:name="com.example.financeapp.ui.main.CreditsFragment"
+        android:label="Créditos" />
+
+</navigation>
