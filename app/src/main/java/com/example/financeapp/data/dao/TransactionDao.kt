@@ -6,7 +6,8 @@ import com.example.financeapp.data.entities.TransactionEntity
 
 @Dao
 interface TransactionDao {
-    @Insert
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(tx: TransactionEntity): Long
 
     @Update

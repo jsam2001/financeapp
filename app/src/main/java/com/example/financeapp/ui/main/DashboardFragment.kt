@@ -27,16 +27,22 @@ class DashboardFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Establecer el usuario actual
         val prefs = requireActivity().getSharedPreferences("finance_prefs", Context.MODE_PRIVATE)
-        val userId = prefs.getInt("user_id", -1)
+        val userId = prefs.getInt("user_id", 1) // valor por defecto 1
         txVM.setUserId(userId)
 
+        // Observa las transacciones
         txVM.transactions.observe(viewLifecycleOwner) { list ->
             var income = 0.0
             var expense = 0.0
             list.forEach {
-                if (it.type == "INCOME") income += it.amount else expense += it.amount
+                if (it.type == "INCOME") income += it.amount
+                else expense += it.amount
             }
+
             val balance = income - expense
             binding.tvBalance.text = String.format("%.2f", balance)
             binding.tvIncome.text = String.format("%.2f", income)

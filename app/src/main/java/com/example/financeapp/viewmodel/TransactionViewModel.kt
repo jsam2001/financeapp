@@ -15,10 +15,6 @@ class TransactionViewModel(application: Application) : AndroidViewModel(applicat
         repo.getAllForUser(id)
     }
 
-    fun setUserId(userId: Int) {
-        _userId.value = userId
-    }
-
     fun addTransaction(tx: TransactionEntity, onDone: (() -> Unit)? = null) = viewModelScope.launch {
         repo.add(tx)
         onDone?.invoke()
@@ -32,6 +28,10 @@ class TransactionViewModel(application: Application) : AndroidViewModel(applicat
     fun deleteTransaction(tx: TransactionEntity, onDone: (() -> Unit)? = null) = viewModelScope.launch {
         repo.delete(tx)
         onDone?.invoke()
+    }
+
+    fun setUserId(userId: Int) {
+        _userId.value = userId
     }
 
     suspend fun getById(id: Int) = repo.getById(id)
